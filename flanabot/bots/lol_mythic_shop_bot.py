@@ -54,7 +54,7 @@ class LolMythicShopBot(MultiBot, ABC):
             flanautils.search_in_image(
                 subimage,
                 image,
-                confidence=0.5,
+                confidence=0.6,
                 scales=scales,
                 multi_scale_mode=flanautils.MultiScaleMode.FIRST
             )
@@ -139,10 +139,7 @@ class LolMythicShopBot(MultiBot, ABC):
         image_urls = []
 
         for future in asyncio.as_completed(
-            (
-                    cls._fetch_rss_xml_http(constants.LOL_MYTHIC_SHOP_URLS[0], session),
-                    cls._fetch_rss_xml_browser(constants.LOL_MYTHIC_SHOP_URLS[1], browser_context)
-            )
+            cls._fetch_rss_xml_http(url, session) for url in constants.LOL_MYTHIC_SHOP_URLS
         ):
             if not (xml_ := await future):
                 continue

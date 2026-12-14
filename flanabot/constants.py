@@ -33,8 +33,9 @@ LOL_MYTHIC_SHOP_IMAGES_PATH = LOL_MYTHIC_SHOP_PATH / 'images'
 LOL_MYTHIC_SHOP_PROCESSED_IMAGE_URLS_PATH = LOL_MYTHIC_SHOP_PATH / 'processed_image_urls.json'
 LOL_MYTHIC_SHOP_PROCESSED_IMAGE_HASHES_PATH = LOL_MYTHIC_SHOP_PATH / 'processed_image_hashes.json'
 LOL_MYTHIC_SHOP_URLS = (
-    'https://nitter.net/SkinSpotlights/rss',
-    'https://nitter.privacyredirect.com/SkinSpotlights/rss',
+    'https://nitter.netbub.com/SkinSpotlights/rss',
+    'https://ruf.st/SkinSpotlights/rss',
+    'https://xcopy.uk/SkinSpotlights/rss'
 )
 MAX_CONCURRENT_CHUNK_UPLOADS = 5
 MAX_PLACE_QUERY_LENGTH = 50
