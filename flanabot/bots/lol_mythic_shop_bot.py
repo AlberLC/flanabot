@@ -187,7 +187,7 @@ class LolMythicShopBot(MultiBot, ABC):
                 base64.b64decode(item)
                 for item in json.loads(constants.LOL_MYTHIC_SHOP_PROCESSED_IMAGE_HASHES_PATH.read_text())
             ),
-            max_size=100
+            max_size=1000
         )
 
     @staticmethod
@@ -195,7 +195,10 @@ class LolMythicShopBot(MultiBot, ABC):
         if not constants.LOL_MYTHIC_SHOP_PROCESSED_IMAGE_URLS_PATH.is_file():
             constants.LOL_MYTHIC_SHOP_PROCESSED_IMAGE_URLS_PATH.write_text('[]')
 
-        return FIFOCache[str](json.loads(constants.LOL_MYTHIC_SHOP_PROCESSED_IMAGE_URLS_PATH.read_text()), max_size=100)
+        return FIFOCache[str](
+            json.loads(constants.LOL_MYTHIC_SHOP_PROCESSED_IMAGE_URLS_PATH.read_text()),
+            max_size=1000
+        )
 
     @staticmethod
     def _save_processed_image_hashes(processed_image_hashes: FIFOCache[bytes]) -> None:
